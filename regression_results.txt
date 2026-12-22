@@ -1,0 +1,25 @@
+FICTIONAL DELIVERY-TIME REGRESSION RESULTS
+Data provenance: 20 self-created synthetic rows; not real delivery records.
+Feature: distance_km. Target: delivery_time_minutes (numeric).
+Split sizes: train=14, validation=3, test=3
+
+Validation metrics (same validation rows for every model):
+Dummy Regressor (mean): MAE=16.238, RMSE=18.048, R2=-0.161
+Linear Regression: MAE=1.010, RMSE=1.265, R2=0.994
+Polynomial Regression (degree=2): MAE=0.535, RMSE=0.688, R2=0.998
+
+Selected using lowest validation MAE: Polynomial Regression (degree=2)
+Held-out test MAE: 0.713
+Held-out actual vs predicted (minutes):
+actual=12.0, predicted=13.46
+actual=63.0, predicted=63.37
+actual=25.0, predicted=25.31
+
+Controlled variation: polynomial degree, evaluated on validation data only:
+degree=1: validation MAE=1.010
+degree=2: validation MAE=0.535
+degree=3: validation MAE=0.219
+
+Observation: the dummy model is a baseline that predicts a constant mean.
+Linear and polynomial models use distance to estimate a numeric duration.
+Limitation: this tiny synthetic dataset omits traffic, weather, restaurant delays and other real factors.
